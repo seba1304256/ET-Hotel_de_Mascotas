@@ -3,8 +3,8 @@ package com.seba1304256.model;
 import java.time.LocalDate;
 
 public class EstadiaVip extends Estadia{
-    String tipoHabitacion;
-    boolean alimentacionPremiun;
+    private String tipoHabitacion;
+    private boolean alimentacionPremiun;
     public EstadiaVip(String codigoEstadia, String nombreMascota, String especie, int noches, LocalDate fechaIngreso,
             String estado, Duenio duenio, String tipoHabitacion, boolean alimentacionPremiun) {
         super(codigoEstadia, nombreMascota, especie, noches, fechaIngreso, estado, duenio);
