@@ -1,8 +1,16 @@
 package com.seba1304256.model;
 
+import java.time.LocalDate;
+
 public class EstadiaVip extends Estadia{
     String tipoHabitacion;
     boolean alimentacionPremiun;
+    public EstadiaVip(String codigoEstadia, String nombreMascota, String especie, int noches, LocalDate fechaIngreso,
+            String estado, Duenio duenio, String tipoHabitacion, boolean alimentacionPremiun) {
+        super(codigoEstadia, nombreMascota, especie, noches, fechaIngreso, estado, duenio);
+        this.tipoHabitacion = tipoHabitacion;
+        this.alimentacionPremiun = alimentacionPremiun;
+    }
     public String getTipoHabitacion() {
         return tipoHabitacion;
     }
@@ -15,5 +23,16 @@ public class EstadiaVip extends Estadia{
     public void setAlimentacionPremiun(boolean alimentacionPremiun) {
         this.alimentacionPremiun = alimentacionPremiun;
     }
+    public double calcularCostoTotal(){
+        double recargoHabitacion = 0;
+        if ("Suite".equalsIgnoreCase(tipoHabitacion)){
+            recargoHabitacion = 12000;
+        }
 
+        double recargoAlimentacion = 0;
+        if(alimentacionPremiun){
+            recargoAlimentacion=5000; 
+        }
+        return getNoches()*(30000 + recargoHabitacion + recargoAlimentacion);
+    }
 }

@@ -1,13 +1,25 @@
 package com.seba1304256.model;
 
-abstract class Estadia {
+import java.time.LocalDate;
+
+public abstract class Estadia {
     private String codigoEstadia;
     private String nombreMascota;
     private String especie;
     private int noches;
-    private String fechaIngreso;
+    private LocalDate fechaIngreso;
     private String estado;
-    private String duenio;
+    private Duenio duenio;
+    public Estadia(String codigoEstadia, String nombreMascota, String especie, int noches, LocalDate fechaIngreso,
+            String estado, Duenio duenio) {
+        this.codigoEstadia = codigoEstadia;
+        this.nombreMascota = nombreMascota;
+        this.especie = especie;
+        this.noches = noches;
+        this.fechaIngreso = fechaIngreso;
+        this.estado = estado;
+        this.duenio = duenio;
+    }
     public String getCodigoEstadia() {
         return codigoEstadia;
     }
@@ -32,10 +44,10 @@ abstract class Estadia {
     public void setNoches(int noches) {
         this.noches = noches;
     }
-    public String getFechaIngreso() {
+    public LocalDate getFechaIngreso() {
         return fechaIngreso;
     }
-    public void setFechaIngreso(String fechaIngreso) {
+    public void setFechaIngreso(LocalDate fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
     }
     public String getEstado() {
@@ -44,10 +56,14 @@ abstract class Estadia {
     public void setEstado(String estado) {
         this.estado = estado;
     }
-    public String getDuenio() {
+    public Duenio getDuenio() {
         return duenio;
     }
-    public void setDuenio(String duenio) {
+    public void setDuenio(Duenio duenio) {
         this.duenio = duenio;
     }
+    public abstract double calcularCostoTotal();
+
+
+
 }
