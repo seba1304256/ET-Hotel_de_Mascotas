@@ -43,7 +43,7 @@ public class DuenioDAO {
     }
     public List<Duenio> listarTodos() throws SQLException{
         List<Duenio> lista = new ArrayList<>();
-        String sql = "SELECT rut, nombre_completo, telefono, correo FROM duenios ORDER BY nombre_comleto ";
+        String sql = "SELECT rut, nombre_completo, telefono, correo FROM duenios ORDER BY nombre_completo ";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()){

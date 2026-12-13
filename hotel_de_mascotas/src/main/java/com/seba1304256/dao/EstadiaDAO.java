@@ -123,11 +123,11 @@ public class EstadiaDAO {
                             break;
                         case "EstadiaVIP":
                             String tipoHab = rs.getString("tipo_habitacion");
-                            boolean alimentoPremiun = "S".equals(rs.getString("alimento_premium"));
+                            boolean alimentoPremiun = "S".equals(rs.getString("alimentacion_premium"));
                             estadia = new EstadiaVip(codigo, mascota, especie, noches, fechaIngreso, estado, duenio, tipoHab, alimentoPremiun);
                             break;
                         case "EstadiaEspecial":
-                            boolean requiereMedicacion = "S".equals(rs.getString("reuquiere_medicacion"));
+                            boolean requiereMedicacion = "S".equals(rs.getString("requiere_medicacion"));
                             int cantidadAdministrar = rs.getInt("cantidad_administraciones_diarias");
                             estadia = new EstadiaEspecial(codigo, mascota, especie, noches, fechaIngreso, estado, duenio, requiereMedicacion, cantidadAdministrar);
                         break;
