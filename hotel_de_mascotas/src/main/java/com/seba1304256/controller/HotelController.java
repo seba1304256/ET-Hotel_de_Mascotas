@@ -40,7 +40,7 @@ public class HotelController {
             throw new IllegalArgumentException("La mascota debe tener entre 2 y 30 caracteres.");
         if (e.getDuenio() == null )
             throw new IllegalArgumentException("Debe seleccionar un duenio.");
-        if (e.getFechaIngreso() == null ||e.getFechaIngreso().isBefore(LocalDate.now()));
+        if (e.getFechaIngreso() == null ||e.getFechaIngreso().isBefore(LocalDate.now()))
             throw new IllegalArgumentException("La fecha de ingreso debe ser hoy o futura.");
     }
 

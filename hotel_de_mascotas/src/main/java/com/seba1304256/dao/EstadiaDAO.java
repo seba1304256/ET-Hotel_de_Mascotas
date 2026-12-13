@@ -16,7 +16,6 @@ import com.seba1304256.model.EstadiaEspecial;
 import com.seba1304256.model.EstadiaEstandar;
 import com.seba1304256.model.EstadiaVip;
 
-import oracle.jdbc.ErrorSet;
 
 public class EstadiaDAO {
     public String generarSiguienteCodigo() throws SQLException{
@@ -39,7 +38,7 @@ public class EstadiaDAO {
     public boolean insertar(Estadia estadia) throws SQLException{
         String sql = "INSERT INTO estadias("+"codigo_estadia, tipo_estadia, nombre_mascota, especie, noches, fecha_ingreso,estado,"
                                             + "incluye_paseos, cantidad_paseos_diarios,"
-                                            + "tipo_habitacion, alimentacion_premiun,"
+                                            + "tipo_habitacion, alimentacion_premium,"
                                             + "requiere_medicacion, cantidad_administraciones_diarias,"
                                             + "costo_total, duenio_id"
                                             +") VALUES  (?,?,?,?,?,?,?,?,?,?,?,?,?,?, (SELECT id FROM duenios WHERE rut = ?)) ";
@@ -93,8 +92,8 @@ public class EstadiaDAO {
     public List<Estadia> listartodo() throws SQLException{
         List<Estadia> lista = new ArrayList<>();
         String sql = "SELECT e.*, d.rut, d.nombre_completo, d.telefono, d.correo "
-                    + "FROM estadias e"
-                    + "INNER JOIN duenios d ON e.duenio_id = d.id"
+                    + "FROM estadias e "
+                    + "INNER JOIN duenios d ON e.duenio_id = d.id "
                     +"ORDER BY e.codigo_estadia";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -124,11 +123,11 @@ public class EstadiaDAO {
                             break;
                         case "EstadiaVIP":
                             String tipoHab = rs.getString("tipo_habitacion");
-                            boolean alimentoPremiun = "S".equals(rs.getString("alimento_premiun"));
+                            boolean alimentoPremiun = "S".equals(rs.getString("alimento_premium"));
                             estadia = new EstadiaVip(codigo, mascota, especie, noches, fechaIngreso, estado, duenio, tipoHab, alimentoPremiun);
                             break;
                         case "EstadiaEspecial":
-                            boolean requiereMedicacion = "S".equals(rs.getString("reuqiere_medicacion"));
+                            boolean requiereMedicacion = "S".equals(rs.getString("reuquiere_medicacion"));
                             int cantidadAdministrar = rs.getInt("cantidad_administraciones_diarias");
                             estadia = new EstadiaEspecial(codigo, mascota, especie, noches, fechaIngreso, estado, duenio, requiereMedicacion, cantidadAdministrar);
                         break;
@@ -145,7 +144,7 @@ public class EstadiaDAO {
 
     public boolean actualizarEstado(String codigoEstadia, String nuevoEstado) throws SQLException{
         String sqlConsulta = "SELECT estado FROM  estadias WHERE codigo_estadia = ?";
-        String sqlUpdate = "UPDATE estadias SET estado = ? WHERE codiogo_estadia = ?";
+        String sqlUpdate = "UPDATE estadias SET estado = ? WHERE codigo_estadia = ?";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement psConsulta = conn.prepareStatement(sqlConsulta);
             ){
