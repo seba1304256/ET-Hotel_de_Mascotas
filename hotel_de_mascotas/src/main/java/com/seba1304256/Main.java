@@ -1,7 +1,11 @@
 package com.seba1304256;
 
+import com.seba1304256.view.HuellaDelSur;
+
+import javafx.application.Application;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        Application.launch(HuellaDelSur.class, args);
     }
 }
