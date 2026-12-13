@@ -21,7 +21,7 @@ create table estadias(
     -- Atributos propios EstadiaEstandar
     incluye_paseos  CHAR(1)       DEFAULT 'N' NOT NULL CHECK (incluye_paseos IN ('S', 'N')),
     cantidad_paseos_diarios           NUMBER(1)     DEFAULT 0 NOT NULL CHECK (cantidad_paseos_diarios BETWEEN 0 AND 3),
-    -- Atributos propios EstadiaVIP
+    -- Atributos propios EstadiaVIP 
     tipo_habitacion VARCHAR2(15)  CHECK (tipo_habitacion IN ('Individual', 'Suite')),
     alimentacion_premium              CHAR(1)       DEFAULT 'N' NOT NULL CHECK (alimentacion_premium IN ('S', 'N')),
     
@@ -63,3 +63,5 @@ INSERT INTO estadias (codigo_estadia, tipo_estadia, nombre_mascota, especie, noc
 VALUES ('EST-006', 'EstadiaEspecial', 'Nala', 'Gato', 3, TO_DATE('2026-12-10', 'YYYY-MM-DD'), 'Finalizada', 'N', 0, NULL, 'N', 'N', 0, 75000, 2);
 
 COMMIT;
+
+

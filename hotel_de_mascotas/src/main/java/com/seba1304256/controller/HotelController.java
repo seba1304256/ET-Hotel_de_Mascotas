@@ -1,4 +1,4 @@
-package controller;
+package com.seba1304256.controller;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
