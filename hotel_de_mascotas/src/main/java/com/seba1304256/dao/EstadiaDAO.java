@@ -189,4 +189,14 @@ public class EstadiaDAO {
             }
 
     }
+
+    public boolean eliminar(String codigo) throws SQLException {
+        String slq = "DELETE FROM estadias WHERE codigo_estadia = ? AND estado <> 'Finalizada'";
+        try (Connection  conn = ConexionDB.obtenerConexion();
+            PreparedStatement ps = conn.prepareStatement(slq)){
+            ps.setString(1, codigo);
+            return ps.executeUpdate() > 0;
+            }
+
+    }
 }

@@ -2,7 +2,7 @@ package com.seba1304256.model;
 
 import java.time.LocalDate;
 
-public abstract class Estadia {
+public abstract class Estadia implements IConfirmable{
     private String codigoEstadia;
     private String nombreMascota;
     private String especie;
@@ -63,7 +63,20 @@ public abstract class Estadia {
         this.duenio = duenio;
     }
     public abstract double calcularCostoTotal();
-
+    
+    protected void validarDatos() {
+        if (nombreMascota == null || nombreMascota.trim().length() < 2 || nombreMascota.trim().length() > 30)
+            throw new IllegalArgumentException("La mascota debe tener entre 2 y 30 caracteres.");
+        if (!"Perro".equals(especie) && !"Gato".equals(especie))
+            throw new IllegalArgumentException("La especie debe ser Perro o Gato.");
+        if (noches < 1 || noches > 30)
+            throw new IllegalArgumentException("Las noches deben estar entre 1 y 30.");
+        if (fechaIngreso == null)
+            throw new IllegalArgumentException("Debe indicar la fecha de ingreso.");
+        if (duenio == null)
+            throw new IllegalArgumentException("Debe seleccionar un duenio.");
+    }
+  
 
 
 }

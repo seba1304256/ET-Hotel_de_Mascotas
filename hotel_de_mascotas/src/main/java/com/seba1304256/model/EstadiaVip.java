@@ -35,4 +35,12 @@ public class EstadiaVip extends Estadia{
         }
         return getNoches()*(30000 + recargoHabitacion + recargoAlimentacion);
     }
+
+       
+    @Override
+    public void confirmarEstadia() {
+        validarDatos();
+        if (!"Individual".equals(tipoHabitacion) && !"Suite".equals(tipoHabitacion))
+            throw new IllegalArgumentException("La habitacion debe ser Individual o Suite.");
+    }
 }

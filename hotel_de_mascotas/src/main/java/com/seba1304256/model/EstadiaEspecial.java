@@ -31,4 +31,13 @@ public class EstadiaEspecial extends Estadia {
         }
         return getNoches() * (25000 + (administraciones * 3500));
     }
+    
+    @Override
+    public void confirmarEstadia() {
+        validarDatos();
+        if (cantidadAdministracionDiarias < 0 || cantidadAdministracionDiarias > 4)
+            throw new IllegalArgumentException("Las administraciones deben estar entre 0 y 4.");
+        if (!requiereMedicacion && cantidadAdministracionDiarias != 0)
+            throw new IllegalArgumentException("Sin medicacion, la cantidad debe ser 0.");
+    }
 }

@@ -54,6 +54,12 @@ public class HotelController {
         estadiaDAO.actualizarEstado(e.getCodigoEstadia(), siguiente);
     }
 
+    public void eliminar(Estadia e) throws SQLException {
+        if (!estadiaDAO.eliminar(e.getCodigoEstadia()))
+            throw new IllegalStateException("No se puede eliminar una estadia finalizada");
+        
+
+    }
 
     
 }

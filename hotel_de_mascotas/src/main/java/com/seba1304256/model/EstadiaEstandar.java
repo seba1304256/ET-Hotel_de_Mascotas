@@ -31,4 +31,13 @@ public class EstadiaEstandar extends Estadia {
        return getNoches()*(18000 + (paseos * 2000));
     }
 
+    
+    @Override
+    public void confirmarEstadia() {
+        validarDatos();
+        if (cantidadPaseosDiarios < 0 || cantidadPaseosDiarios > 3)
+            throw new IllegalArgumentException("Los paseos deben estar entre 0 y 3.");
+        if (!incluyePaseos && cantidadPaseosDiarios != 0)
+            throw new IllegalArgumentException("Sin paseos, la cantidad debe ser 0.");
+    }
 }

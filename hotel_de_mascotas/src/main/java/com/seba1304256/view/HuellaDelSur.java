@@ -13,6 +13,7 @@ import com.seba1304256.model.EstadiaVip;
 import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -30,6 +31,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.geometry.Insets;
+import javafx.scene.control.ButtonType;
+import javafx.scene.layout.HBox;
 
 
 public class HuellaDelSur extends Application{
@@ -105,7 +108,7 @@ public class HuellaDelSur extends Application{
                 new Label("Administraciones diarias (Especial)"), spAdmin,
                 boton("Registrar estadia", this::registrar));
         raiz.setLeft(new ScrollPane(formEstadia));
-        raiz.setBottom(boton("Avanzar estado", this::avanzar));
+         raiz.setBottom(new HBox(10, boton("Avanzar estado", this::avanzar), boton("Eliminar reserva", this::eliminar)));
 
         Label titulo = new Label("Huellas del Sur - Hotel de Mascotas");
         titulo.setMaxWidth(Double.MAX_VALUE);
@@ -124,6 +127,8 @@ public class HuellaDelSur extends Application{
         ejecutar(this::refrescar);
        }
        
+       
+
        private void registrarDuenio() throws Exception {
         controller.registrarDuenio(new Duenio(txf_rut.getText().trim().toUpperCase(),
         txf_nombre.getText().trim(), txf_telefono.getText().trim(), txf_correo.getText().trim()));
@@ -163,6 +168,18 @@ public class HuellaDelSur extends Application{
             throw new IllegalStateException("Seleccione una estadia.");
         controller.avanzarEstado(e);
         refrescar();
+    }
+    
+    private void eliminar() throws Exception {
+        Estadia e = tabla.getSelectionModel().getSelectedItem();
+        if (e == null)
+            throw new IllegalStateException("Seleccione una estadia.");
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, "Eliminar " + e.getCodigoEstadia() + "?");
+        if (alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            controller.eliminar(e);
+            refrescar();
+        }
     }
 
         private void columna(String titulo, Function<Estadia, String> valor) {

@@ -18,22 +18,16 @@ create table estadias(
     noches          NUMBER(2)     NOT NULL CHECK (noches BETWEEN 1 AND 30),
     fecha_ingreso   DATE          NOT NULL,
     estado          VARCHAR2(20)  DEFAULT 'Registrada' NOT NULL CHECK (estado IN ('Registrada', 'Confirmada', 'En alojamiento', 'Finalizada')),
-    -- Atributos propios EstadiaEstandar
     incluye_paseos  CHAR(1)       DEFAULT 'N' NOT NULL CHECK (incluye_paseos IN ('S', 'N')),
     cantidad_paseos_diarios           NUMBER(1)     DEFAULT 0 NOT NULL CHECK (cantidad_paseos_diarios BETWEEN 0 AND 3),
-    -- Atributos propios EstadiaVIP
     tipo_habitacion VARCHAR2(15)  CHECK (tipo_habitacion IN ('Individual', 'Suite')),
     alimentacion_premium              CHAR(1)       DEFAULT 'N' NOT NULL CHECK (alimentacion_premium IN ('S', 'N')),
-    
-    -- Atributos propios EstadiaEspecial
     requiere_medicacion               CHAR(1)       DEFAULT 'N' NOT NULL CHECK (requiere_medicacion IN ('S', 'N')),
     cantidad_administraciones_diarias NUMBER(1)     DEFAULT 0 NOT NULL CHECK (cantidad_administraciones_diarias BETWEEN 0 AND 4),
-    
-    -- Valor calculado polimórfico (CLP) y clave foránea
     costo_total                       NUMBER(10)    NOT NULL CHECK (costo_total >= 0),
     duenio_id                         NUMBER        NOT NULL REFERENCES duenios(id),
 
-    -- Reglas de consistencia por tipo de estadía
+
     CONSTRAINT chk_estandar_paseos    CHECK (incluye_paseos = 'S' OR cantidad_paseos_diarios = 0),
     CONSTRAINT chk_especial_medicinas CHECK (requiere_medicacion = 'S' OR cantidad_administraciones_diarias = 0)
 
@@ -43,7 +37,7 @@ INSERT INTO duenios (rut, nombre_completo, telefono, correo) VALUES ('15.234.567
 INSERT INTO duenios (rut, nombre_completo, telefono, correo) VALUES ('19.876.543-2', 'Valentina Perez Diaz', '956781234', 'vale.perez@gmail.com');
 INSERT INTO duenios (rut, nombre_completo, telefono, correo) VALUES ('12.345.678-5', 'Carlos Mendoza Silva', '934567890', 'cmendoza@correo.cl');
 
--- insertando datos de pruebas.
+
 INSERT INTO estadias (codigo_estadia, tipo_estadia, nombre_mascota, especie, noches, fecha_ingreso, estado, incluye_paseos, cantidad_paseos_diarios, tipo_habitacion, alimentacion_premium, requiere_medicacion, cantidad_administraciones_diarias, costo_total, duenio_id)
 VALUES ('EST-001', 'EstadiaEstandar', 'Max', 'Perro', 3, TO_DATE('2026-12-15', 'YYYY-MM-DD'), 'Registrada', 'S', 2, NULL, 'N', 'N', 0, 66000, 1);
 
