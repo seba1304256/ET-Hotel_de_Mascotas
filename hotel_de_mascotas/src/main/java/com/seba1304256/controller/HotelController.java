@@ -45,6 +45,9 @@ public class HotelController {
     }
 
      public void avanzarEstado(Estadia e) throws SQLException {
+        if ("Registrada".equals(e.getEstado())){
+            e.confirmarEstadia();
+        }
         String siguiente = switch (e.getEstado()) {
             case "Registrada" -> "Confirmada";
             case "Confirmada" -> "En alojamiento";
